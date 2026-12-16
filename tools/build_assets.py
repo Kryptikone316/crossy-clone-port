@@ -21,7 +21,7 @@ for i, k in enumerate(('grass', 'grass_flower', 'grass_pebble')): preview.append
 preview.append(sprite('t_road', M.tile('road'))); preview.append(sprite('t_roadplain', M.tile('road_plain')))
 for k in ('car_blue', 'car_orange', 'taxi', 'truck', 'ambulance'):
     for d, s in ((1, 'p'), (-1, 'm')): preview.append(sprite('v_%s_%s' % (k, s), M.vehicle(k, d)))
-for k in ('chicken', 'duck', 'cat', 'pigeon', 'squirrel', 'bulldog', 'crow'):
+for k in ('chicken', 'duck', 'cat', 'pigeon', 'squirrel', 'bulldog', 'crow', 'rabbit'):
     for f in 'FBLR': preview.append(sprite('c_%s_%s' % (k, f), M.character(k, f, 1.4)))
     preview.append(sprite('m_' + k, M.character(k, 'B', 4.0, (640, 700))))
 for s in ('red', 'green'): preview.append(sprite('l_' + s, M.light(s)))

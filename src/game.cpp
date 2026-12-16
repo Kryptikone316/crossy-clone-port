@@ -10,7 +10,7 @@
 namespace {
 
 const uint32_t kSky = rgb(0, 162, 232);
-const char* kSkinNames[7] = {"CHICKEN", "DUCK", "CAT", "PIGEON", "SQUIRREL", "BULLDOG", "CROW"};
+const char* kSkinNames[8] = {"CHICKEN", "DUCK", "CAT", "PIGEON", "SQUIRREL", "BULLDOG", "CROW", "RABBIT"};
 const char* kVehNames[5] = {"car_blue", "car_orange", "taxi", "truck", "ambulance"};
 
 int floordiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
@@ -51,7 +51,7 @@ bool Game::loadArt() {
         art_.veh[t][0] = get(std::string("v_") + kVehNames[t] + "_p");
         art_.veh[t][1] = get(std::string("v_") + kVehNames[t] + "_m");
     }
-    const char* skins[kSkins] = {"chicken", "duck", "cat", "pigeon", "squirrel", "bulldog", "crow"};
+    const char* skins[kSkins] = {"chicken", "duck", "cat", "pigeon", "squirrel", "bulldog", "crow", "rabbit"};
     for(int s = 0; s < kSkins; s++) {
         const char* faces = "FBLR";
         for(int f = 0; f < 4; f++) art_.chr[s][f] = get(std::string("c_") + skins[s] + "_" + faces[f]);

@@ -20,7 +20,7 @@ public:
 private:
     enum class Scene { Menu, Play, Pause, GameOver, Options, Leaderboard, Credits };
 
-    static const int kSkins = 7;
+    static const int kSkins = 8;
 
     struct Art {
         const Sprite* grass[3];

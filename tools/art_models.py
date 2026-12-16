@@ -154,15 +154,38 @@ def character(kind, face, scale=1.0, canvas_size=None):
         B(-0.035, 0.3, 0.48, 0.035, 0.34, 0.54, nose)
     elif kind == 'bulldog':
         fawn, white, dark, nose = (214, 168, 118), (250, 246, 238), (58, 44, 40), (22, 22, 26)
+        ear, pink = (96, 70, 58), (236, 160, 160)
         for x0, y0 in ((-0.17, -0.2), (0.07, -0.2), (-0.17, 0.08), (0.07, 0.08)): B(x0, y0, 0, x0 + 0.1, y0 + 0.1, 0.16, fawn)   # four short legs
         B(-0.22, -0.3, 0.14, 0.22, 0.2, 0.46, fawn)                                                      # stocky body
         B(-0.11, 0.2, 0.14, 0.11, 0.25, 0.4, white)                                                      # white bib
         B(-0.04, -0.36, 0.34, 0.04, -0.3, 0.4, fawn)                                                     # stub tail
-        B(-0.2, 0.04, 0.34, 0.2, 0.32, 0.64, fawn)                                                       # big square head
-        B(-0.2, 0.08, 0.64, -0.09, 0.15, 0.94, dark); B(0.09, 0.08, 0.64, 0.2, 0.15, 0.94, dark)       # bat ears
+        B(-0.22, 0.04, 0.34, 0.22, 0.32, 0.64, fawn)                                                      # big square head
+        for sg in (-1, 1):                                                                               # bat ears: broad, short, flared out to the sides, pink inside
+            lo, hi = sorted((sg * 0.1, sg * 0.24))
+            B(lo, 0.05, 0.64, hi, 0.17, 0.78, ear)
+            lo, hi = sorted((sg * 0.14, sg * 0.24))
+            B(lo, 0.06, 0.78, hi, 0.16, 0.88, ear)
+            lo, hi = sorted((sg * 0.12, sg * 0.2))
+            B(lo, 0.17, 0.66, hi, 0.19, 0.8, pink)
         B(-0.14, 0.32, 0.36, 0.14, 0.37, 0.5, dark)                                                      # flat muzzle
         B(-0.05, 0.37, 0.46, 0.05, 0.4, 0.5, nose)
         for s in (-1, 1): B(0.11 * s - 0.03, 0.32, 0.55, 0.11 * s + 0.03, 0.35, 0.61, nose)
+    elif kind == 'rabbit':
+        fur, belly, pink, dark, tailc = (176, 156, 138), (245, 240, 232), (240, 160, 170), (30, 28, 32), (252, 250, 246)
+        for sg in (-1, 1): B(0.1 * sg - 0.04, -0.14, 0, 0.1 * sg + 0.04, 0.02, 0.14, fur); B(0.07 * sg - 0.03, 0.14, 0, 0.07 * sg + 0.03, 0.22, 0.1, fur)   # hind feet, front paws
+        B(-0.17, -0.28, 0.1, 0.17, 0.16, 0.42, fur)
+        B(-0.2, -0.26, 0.1, -0.15, -0.04, 0.34, fur); B(0.15, -0.26, 0.1, 0.2, -0.04, 0.34, fur)         # haunches
+        B(-0.09, 0.14, 0.12, 0.09, 0.19, 0.36, belly)
+        B(-0.07, -0.34, 0.16, 0.07, -0.26, 0.3, tailc)                                                    # cotton tail
+        B(-0.13, 0.04, 0.4, 0.13, 0.3, 0.68, fur)
+        for sg in (-1, 1):
+            lo, hi = sorted((sg * 0.05, sg * 0.12))
+            B(lo, 0.06, 0.68, hi, 0.12, 1.04, fur)                                                        # tall thin ears
+            lo, hi = sorted((sg * 0.06, sg * 0.11))
+            B(lo, 0.12, 0.72, hi, 0.135, 1.0, pink)
+        B(-0.035, 0.3, 0.46, 0.035, 0.34, 0.52, pink)
+        for sg in (-1, 1): B(0.09 * sg - 0.025, 0.3, 0.56, 0.09 * sg + 0.025, 0.335, 0.63, dark)
+        B(-0.1, 0.3, 0.38, 0.1, 0.33, 0.46, belly)                                                        # pale muzzle
     elif kind == 'cat':
         fur, belly, nose = (38, 38, 44), (70, 70, 78), (255, 140, 160)
         for s in (-1, 1): B(0.08 * s - 0.04, -0.02, 0, 0.08 * s + 0.04, 0.08, 0.14, fur)
