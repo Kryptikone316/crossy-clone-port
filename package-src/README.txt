@@ -17,6 +17,13 @@ Options: music volume, sound volume, skin (chicken, duck, cat, pigeon, squirrel,
 Saved data lives in the data/ folder next to the game (settings.txt, run.txt).
 
 Credits
-  Code, art, sound effects and the three music tracks are original to this port.
+  Code, art, sound effects and the three music tracks are original to this port (MIT licence).
   Inspired by the game "Crossy Clone" by hydroshiba and Group 01 (22CLC06), 2023.
   Music: composed as MIDI for this port and rendered with the FluidR3 GM sound font (Frank Wen, MIT licence).
+
+Disclaimer
+  Crossy Road Clone is an unofficial fan project. It is not affiliated with, endorsed by, or connected to Hipster Whale,
+  Yodo1, or the "Crossy Road" game or trademark. It is an original, from-scratch game inspired by the open-source
+  "Crossy Clone" by hydroshiba and Group 01 (22CLC06), 2023. It contains none of that project's code or assets, and none
+  of Crossy Road's code, artwork or sounds: the code, artwork, sound effects and music are all original to this port and
+  released under the MIT licence (see LICENSE).

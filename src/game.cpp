@@ -524,8 +524,11 @@ void Game::drawCredits() {
         "MUSIC: THREE ORIGINAL TRACKS, MIDI",
         "RENDERED WITH THE FLUIDR3 GM SOUND FONT (MIT)",
         "SOUND EFFECTS SYNTHESISED IN CODE",
+        "",
+        "UNOFFICIAL FAN PROJECT, NOT AFFILIATED WITH",
+        "HIPSTER WHALE, YODO1 OR THE CROSSY ROAD GAME",
     };
-    for(int i = 0; i < 7; i++) textC(lines[i], 0, i % 2 ? kBlue : kWhite, 90 + i * 28);
+    for(int i = 0; i < 10; i++) textC(lines[i], 0, i % 2 ? kBlue : kWhite, 62 + i * 24);
     textC("A BACK", 0, kDark, kScreenH - 20);
 }
 
