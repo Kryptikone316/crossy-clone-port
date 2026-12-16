@@ -186,6 +186,23 @@ def character(kind, face, scale=1.0, canvas_size=None):
         B(-0.035, 0.3, 0.46, 0.035, 0.34, 0.52, pink)
         for sg in (-1, 1): B(0.09 * sg - 0.025, 0.3, 0.56, 0.09 * sg + 0.025, 0.335, 0.63, dark)
         B(-0.1, 0.3, 0.38, 0.1, 0.33, 0.46, belly)                                                        # pale muzzle
+    elif kind == 'goat':
+        wool, shade, horn, hoof, snout, beard, eyec, slit = (240, 232, 216), (212, 202, 184), (196, 160, 104), (62, 50, 46), (214, 184, 172), (200, 196, 190), (244, 206, 70), (24, 22, 24)
+        for x0, y0 in ((-0.16, -0.22), (0.08, -0.22), (-0.16, 0.06), (0.08, 0.06)):
+            B(x0, y0, 0.06, x0 + 0.08, y0 + 0.08, 0.26, wool); B(x0 - 0.005, y0 - 0.005, 0, x0 + 0.085, y0 + 0.085, 0.07, hoof)   # slender legs, dark hooves
+        B(-0.19, -0.3, 0.24, 0.19, 0.18, 0.56, wool)
+        B(-0.19, -0.3, 0.24, 0.19, -0.1, 0.34, shade)                                                    # shaded haunch
+        B(-0.035, -0.36, 0.46, 0.035, -0.3, 0.6, wool)                                                   # short upturned tail
+        B(-0.1, 0.1, 0.44, 0.1, 0.24, 0.64, wool)                                                        # neck
+        B(-0.12, 0.08, 0.56, 0.12, 0.3, 0.82, wool)                                                      # head
+        B(-0.075, 0.3, 0.56, 0.075, 0.42, 0.72, snout)                                                   # long snout
+        B(-0.04, 0.42, 0.62, 0.04, 0.44, 0.68, slit)
+        B(-0.03, 0.32, 0.44, 0.03, 0.37, 0.58, beard)                                                    # beard
+        for sg in (-1, 1):
+            lo, hi = sorted((sg * 0.04, sg * 0.1)); B(lo, 0.1, 0.82, hi, 0.17, 0.96, horn)               # horns sweep up and back
+            lo, hi = sorted((sg * 0.04, sg * 0.09)); B(lo, 0.03, 0.96, hi, 0.1, 1.06, horn)
+            lo, hi = sorted((sg * 0.12, sg * 0.26)); B(lo, 0.12, 0.66, hi, 0.2, 0.72, shade)             # ears stick out sideways
+            B(sg * 0.1 - 0.035, 0.3, 0.68, sg * 0.1 + 0.035, 0.33, 0.76, eyec); B(sg * 0.1 - 0.012, 0.3, 0.69, sg * 0.1 + 0.012, 0.335, 0.75, slit)
     elif kind == 'cat':
         fur, belly, nose = (38, 38, 44), (70, 70, 78), (255, 140, 160)
         for s in (-1, 1): B(0.08 * s - 0.04, -0.02, 0, 0.08 * s + 0.04, 0.08, 0.14, fur)

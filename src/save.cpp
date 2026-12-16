@@ -30,7 +30,7 @@ void Save::load() {
         int n = atoi(v.c_str());
         if(k == "music") s.music = clampi(n, 0, 4);
         else if(k == "sfx") s.sfx = clampi(n, 0, 4);
-        else if(k == "skin") s.skin = clampi(n, 0, 7);
+        else if(k == "skin") s.skin = clampi(n, 0, 8);
         else if(k == "track") s.track = clampi(n, 0, 2);
         else if(k == "crash") s.crashBanner = clampi(n, 0, 1);
         else if(k.size() == 6 && k.compare(0, 4, "name") == 0 && k[4] >= '1' && k[4] <= '3' && k[5] == 'n') s.name[k[4] - '1'] = clean(v);
