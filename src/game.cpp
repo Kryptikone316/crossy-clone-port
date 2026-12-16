@@ -438,14 +438,12 @@ void Game::drawCrash() {
 }
 
 void Game::drawPause() {
-    frame_.rect(0, 0, kScreenW, kScreenH, 0xB0102840);
     textC("PAUSED", 2, kYellow, 70);
     const char* names[3] = {"CONTINUE", "OPTIONS", "SAVE AND QUIT"};
     for(int i = 0; i < 3; i++) textC(names[i], 1, i == sel_ ? kYellow : kWhite, 150 + i * 36);
 }
 
 void Game::drawGameOver() {
-    frame_.rect(0, 0, kScreenW, kScreenH, 0xB0102840);
     textC("GAME OVER", 2, kRed, 36);
     textC("SCORE " + std::to_string(world_.score()), 1, kWhite, 108);
     if(rank_ < 0) {
@@ -540,15 +538,26 @@ void Game::render() {
         case Scene::Play:
         case Scene::Pause:
         case Scene::GameOver:
-            frame_.clear(kSky);
-            drawWorld();
-            text(std::to_string(world_.score()), 2, kWhite, 14, 10);
-            if(save_.s.score[0] > 0) text("BEST " + std::to_string(std::max(save_.s.score[0], world_.score())), 0, kDark, 14, 54);
-            if(scene_ == Scene::Play && world_.phase() != Phase::Playing && save_.s.crashBanner) drawCrash();
+            if(scene_ != lastScene_) frozenValid_ = false;
+            if(scene_ != Scene::Play && frozenValid_) {
+                frame_.px = frozen_;                                  // nothing moves: reuse the dimmed picture
+            } else {
+                frame_.clear(kSky);
+                drawWorld();
+                text(std::to_string(world_.score()), 2, kWhite, 14, 10);
+                if(save_.s.score[0] > 0) text("BEST " + std::to_string(std::max(save_.s.score[0], world_.score())), 0, kDark, 14, 54);
+                if(scene_ == Scene::Play && world_.phase() != Phase::Playing && save_.s.crashBanner) drawCrash();
+                if(scene_ != Scene::Play) {
+                    frame_.rect(0, 0, kScreenW, kScreenH, 0xB0102840);
+                    frozen_ = frame_.px;
+                    frozenValid_ = true;
+                }
+            }
             if(scene_ == Scene::Pause) drawPause();
             if(scene_ == Scene::GameOver) drawGameOver();
             break;
     }
+    lastScene_ = scene_;
     plat::present(frame_.px.data(), frame_.w, frame_.h);
 }
 

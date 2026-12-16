@@ -3,6 +3,7 @@
 #define GAME_HPP_
 
 #include <string>
+#include <vector>
 
 #include "audio.hpp"
 #include "gfx.hpp"
@@ -60,6 +61,9 @@ private:
     std::string entry_;
     int cursor_ = 0;
     unsigned anim_ = 0;
+    std::vector<uint32_t> frozen_;    // pause and game over show the stopped world dimmed: drawn once, copied after
+    bool frozenValid_ = false;
+    Scene lastScene_ = Scene::Menu;
     bool confirmReset_ = false;       // leaderboard: asking whether to wipe the scores
 
     bool loadArt();

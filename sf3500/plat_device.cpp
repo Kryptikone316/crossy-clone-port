@@ -65,7 +65,8 @@ void present(const uint32_t* argb, int width, int height) {
         if(gap > g_gapMax) g_gapMax = gap;
         g_callSum += t1 - t0;
         if(++g_count == 300) {
-            fprintf(stderr, "crossy: %.1f fps, frame gap avg %.1f ms max %.1f ms, convert+present avg %.2f ms\n", 300e9 / double(g_gapSum),
+            // the gap runs from the end of one present to the start of the next (drawing + waiting); the call is on top of it
+            fprintf(stderr, "crossy: %.1f fps, draw+wait avg %.1f ms max %.1f ms, convert+present avg %.2f ms\n", 300e9 / double(g_gapSum + g_callSum),
                     double(g_gapSum) / 300e6, double(g_gapMax) / 1e6, double(g_callSum) / 300e6);
             g_count = 0;
             g_gapSum = g_gapMax = g_callSum = 0;
