@@ -4,7 +4,8 @@ set -u
 PORT_DIR=/mnt/sdcard/roms/ports/crossy
 cd "$PORT_DIR"
 rm -f /mnt/sdcard/cubegm/port_error.txt
-export LD_LIBRARY_PATH=/mnt/sdcard/cubegm/lib:/mnt/sdcard/cubegm/usr/lib:${LD_LIBRARY_PATH:-}
+# Tremor (Ogg Vorbis) and libogg come with the port in lib/; the rest is the device's own
+export LD_LIBRARY_PATH=$PORT_DIR/lib:/mnt/sdcard/cubegm/lib:/mnt/sdcard/cubegm/usr/lib:${LD_LIBRARY_PATH:-}
 
 # Output goes to log.txt, with an exit code line. The previous run's log is kept as log.prev.txt, and the
 # log of any run shorter than 10 seconds (a launch that dropped back to the front-end) as log.short.txt.

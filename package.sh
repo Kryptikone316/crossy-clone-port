@@ -12,6 +12,9 @@ cp package-src/run.sh package-src/README.txt package/crossy/
 cp "$BIN" package/crossy/crossy.mipsel
 cp crossy.pak boxart.png package/crossy/
 cp music/*.ogg package/crossy/music/
+mkdir -p package/crossy/lib package/crossy/licenses
+cp package-src/lib/* package/crossy/lib/
+cp package-src/licenses/* LICENSE package/crossy/licenses/
 chmod +x "package/Crossy Clone.sh" package/crossy/run.sh package/crossy/crossy.mipsel
 md5sum package/crossy/crossy.mipsel
 du -sh package
