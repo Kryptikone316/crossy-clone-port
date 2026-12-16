@@ -10,7 +10,7 @@
 namespace {
 
 const uint32_t kSky = rgb(0, 162, 232);
-const char* kSkinNames[3] = {"CHICKEN", "DUCK", "CAT"};
+const char* kSkinNames[7] = {"CHICKEN", "DUCK", "CAT", "PIGEON", "SQUIRREL", "FRENCH BULLDOG", "CROW"};
 const char* kVehNames[5] = {"car_blue", "car_orange", "taxi", "truck", "ambulance"};
 
 int floordiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
@@ -51,8 +51,8 @@ bool Game::loadArt() {
         art_.veh[t][0] = get(std::string("v_") + kVehNames[t] + "_p");
         art_.veh[t][1] = get(std::string("v_") + kVehNames[t] + "_m");
     }
-    const char* skins[3] = {"chicken", "duck", "cat"};
-    for(int s = 0; s < 3; s++) {
+    const char* skins[kSkins] = {"chicken", "duck", "cat", "pigeon", "squirrel", "bulldog", "crow"};
+    for(int s = 0; s < kSkins; s++) {
         const char* faces = "FBLR";
         for(int f = 0; f < 4; f++) art_.chr[s][f] = get(std::string("c_") + skins[s] + "_" + faces[f]);
         art_.mascot[s] = get(std::string("m_") + skins[s]);
@@ -252,7 +252,7 @@ void Game::tickOptions(const Actions& a) {
             audio_.play(Sfx::Click);
             break;
         case 2:
-            s.skin = (s.skin + 3 + d) % 3;
+            s.skin = (s.skin + kSkins + d) % kSkins;
             audio_.play(Sfx::Move);
             break;
         case 3:
@@ -476,11 +476,15 @@ void Game::drawOptions() {
         if(on) text(">", 1, kYellow, 30, y);
         if(i == 0) slider(340, y, s.music);
         else if(i == 1) slider(340, y, s.sfx);
-        else if(i == 2) text(std::string("< ") + kSkinNames[s.skin] + " >", 1, on ? kYellow : kWhite, 340, y);
+        else if(i == 2) {
+            const std::string nm = std::string("< ") + kSkinNames[s.skin] + " >";
+            if(nm.size() > 12) text(nm, 0, on ? kYellow : kWhite, 340, y + 4);
+            else text(nm, 1, on ? kYellow : kWhite, 340, y);
+        }
         else if(i == 3) text(std::string("< ") + Audio::trackName(s.track) + " >", 0, on ? kYellow : kWhite, 340, y + 4);
         else text(std::string("< ") + (s.crashBanner ? "ON" : "OFF") + " >", 1, on ? kYellow : kWhite, 340, y);
     }
-    if(sel_ == 2) frame_.blitAnchored(*art_.chr[s.skin][3], 560, 190);
+    if(sel_ == 2) frame_.blitAnchored(*art_.chr[s.skin][3], 590, 148);
     textC("LEFT RIGHT CHANGE   B BACK", 0, kDark, kScreenH - 20);
 }
 

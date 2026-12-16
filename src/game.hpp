@@ -20,12 +20,14 @@ public:
 private:
     enum class Scene { Menu, Play, Pause, GameOver, Options, Leaderboard, Credits };
 
+    static const int kSkins = 7;
+
     struct Art {
         const Sprite* grass[3];
         const Sprite *road, *roadPlain;
         const Sprite* veh[5][2];          // [type][0 heading +x, 1 heading -x]
-        const Sprite* chr[3][4];          // [skin][F B L R]
-        const Sprite* mascot[3];
+        const Sprite* chr[kSkins][4];     // [skin][F B L R]
+        const Sprite* mascot[kSkins];
         const Sprite* light[2];           // red, green
         const Sprite* cup[3];             // gold, silver, bronze
     };
