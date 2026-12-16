@@ -1,0 +1,8 @@
+work/
+build-host/
+build-sf3500*/
+*.ppm
+package/
+__pycache__/
+crossy.pak
+build-tests/
