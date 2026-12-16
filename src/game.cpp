@@ -10,7 +10,7 @@
 namespace {
 
 const uint32_t kSky = rgb(0, 162, 232);
-const char* kSkinNames[7] = {"CHICKEN", "DUCK", "CAT", "PIGEON", "SQUIRREL", "FRENCH BULLDOG", "CROW"};
+const char* kSkinNames[7] = {"CHICKEN", "DUCK", "CAT", "PIGEON", "SQUIRREL", "BULLDOG", "CROW"};
 const char* kVehNames[5] = {"car_blue", "car_orange", "taxi", "truck", "ambulance"};
 
 int floordiv(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }

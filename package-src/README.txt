@@ -11,7 +11,7 @@ Controls
   Select         on the Leaderboard: reset all scores (asks first)
   Select + Start leave the game at once (the run is saved)
 
-Options: music volume, sound volume, skin (chicken, duck, cat, pigeon, squirrel, French bulldog or crow), which of the three background tracks loops
+Options: music volume, sound volume, skin (chicken, duck, cat, pigeon, squirrel, bulldog or crow), which of the three background tracks loops
 ("Slow Crossing", "Wooden Steps", "Island Crosswalk") and whether the CRASH banner shows when you are hit (on by default).
 
 Saved data lives in the data/ folder next to the game (settings.txt, run.txt).
