@@ -236,8 +236,8 @@ void Game::tickOptions(const Actions& a) {
         sel_ = optionsReturn_ == Scene::Pause ? 1 : 2 - (haveRun_ ? 0 : 1);
         return;
     }
-    if(a.up) { sel_ = (sel_ + 3) % 4; audio_.play(Sfx::Move); }
-    if(a.down) { sel_ = (sel_ + 1) % 4; audio_.play(Sfx::Move); }
+    if(a.up) { sel_ = (sel_ + 4) % 5; audio_.play(Sfx::Move); }
+    if(a.down) { sel_ = (sel_ + 1) % 5; audio_.play(Sfx::Move); }
     const int d = (a.right || a.ok ? 1 : 0) - (a.left ? 1 : 0);
     if(!d) return;
     Settings& s = save_.s;
@@ -258,6 +258,10 @@ void Game::tickOptions(const Actions& a) {
         case 3:
             s.track = (s.track + Audio::kTracks + d) % Audio::kTracks;
             audio_.playTrack(s.track);
+            break;
+        case 4:
+            s.crashBanner = !s.crashBanner;
+            audio_.play(Sfx::Move);
             break;
     }
 }
@@ -463,17 +467,18 @@ void Game::drawGameOver() {
 void Game::drawOptions() {
     drawBackdrop();
     textC("OPTIONS", 2, kWhite, 18);
-    const char* labels[4] = {"MUSIC", "SOUND", "SKIN", "TRACK"};
+    const char* labels[5] = {"MUSIC", "SOUND", "SKIN", "TRACK", "CRASH BANNER"};
     const Settings& s = save_.s;
-    for(int i = 0; i < 4; i++) {
-        const int y = 96 + i * 46;
+    for(int i = 0; i < 5; i++) {
+        const int y = 84 + i * 42;
         const bool on = i == sel_;
         text(labels[i], 1, on ? kYellow : kWhite, 60, y);
         if(on) text(">", 1, kYellow, 30, y);
-        if(i == 0) slider(280, y, s.music);
-        else if(i == 1) slider(280, y, s.sfx);
-        else if(i == 2) text(std::string("< ") + kSkinNames[s.skin] + " >", 1, on ? kYellow : kWhite, 280, y);
-        else text(std::string("< ") + Audio::trackName(s.track) + " >", 0, on ? kYellow : kWhite, 280, y + 4);
+        if(i == 0) slider(340, y, s.music);
+        else if(i == 1) slider(340, y, s.sfx);
+        else if(i == 2) text(std::string("< ") + kSkinNames[s.skin] + " >", 1, on ? kYellow : kWhite, 340, y);
+        else if(i == 3) text(std::string("< ") + Audio::trackName(s.track) + " >", 0, on ? kYellow : kWhite, 340, y + 4);
+        else text(std::string("< ") + (s.crashBanner ? "ON" : "OFF") + " >", 1, on ? kYellow : kWhite, 340, y);
     }
     if(sel_ == 2) frame_.blitAnchored(*art_.chr[s.skin][3], 560, 190);
     textC("LEFT RIGHT CHANGE   B BACK", 0, kDark, kScreenH - 20);
@@ -535,7 +540,7 @@ void Game::render() {
             drawWorld();
             text(std::to_string(world_.score()), 2, kWhite, 14, 10);
             if(save_.s.score[0] > 0) text("BEST " + std::to_string(std::max(save_.s.score[0], world_.score())), 0, kDark, 14, 54);
-            if(scene_ == Scene::Play && world_.phase() != Phase::Playing) drawCrash();
+            if(scene_ == Scene::Play && world_.phase() != Phase::Playing && save_.s.crashBanner) drawCrash();
             if(scene_ == Scene::Pause) drawPause();
             if(scene_ == Scene::GameOver) drawGameOver();
             break;

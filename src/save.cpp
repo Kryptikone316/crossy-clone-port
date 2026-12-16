@@ -32,6 +32,7 @@ void Save::load() {
         else if(k == "sfx") s.sfx = clampi(n, 0, 4);
         else if(k == "skin") s.skin = clampi(n, 0, 2);
         else if(k == "track") s.track = clampi(n, 0, 2);
+        else if(k == "crash") s.crashBanner = clampi(n, 0, 1);
         else if(k.size() == 6 && k.compare(0, 4, "name") == 0 && k[4] >= '1' && k[4] <= '3' && k[5] == 'n') s.name[k[4] - '1'] = clean(v);
         else if(k.size() == 6 && k.compare(0, 5, "score") == 0 && k[5] >= '1' && k[5] <= '3') s.score[k[5] - '1'] = n < 0 ? 0 : n;
     }
@@ -40,7 +41,7 @@ void Save::load() {
 void Save::store() const {
     mkdir(dir_.c_str(), 0777);
     std::ofstream f(dir_ + "/settings.txt");
-    f << "music=" << s.music << "\nsfx=" << s.sfx << "\nskin=" << s.skin << "\ntrack=" << s.track << '\n';
+    f << "music=" << s.music << "\nsfx=" << s.sfx << "\nskin=" << s.skin << "\ntrack=" << s.track << "\ncrash=" << s.crashBanner << '\n';
     for(int i = 0; i < 3; i++) f << "score" << i + 1 << '=' << s.score[i] << "\nname" << i + 1 << "n=" << s.name[i] << '\n';
 }
 

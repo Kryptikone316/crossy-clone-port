@@ -8,6 +8,7 @@ struct Settings {
     int music = 2, sfx = 3;          // volume steps 0..4
     int skin = 1;                    // 0 chicken, 1 duck, 2 cat
     int track = 0;                   // which background loop
+    int crashBanner = 1;             // show the CRASH banner when hit
     std::string name[3] = {"", "", ""};
     int score[3] = {0, 0, 0};
 };
