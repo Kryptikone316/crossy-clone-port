@@ -50,6 +50,7 @@ private:
     int camX_ = 0, camY_ = 0;
     bool camInit_ = false;
     int deadTicks_ = 0;
+    int crashTicks_ = 0;              // ticks since the hit, for the CRASH banner
     int stepAlt_ = 0, honkAlt_ = 0;
 
     // game over / name entry
@@ -79,6 +80,7 @@ private:
     void drawBackdrop();
     void drawMenu();
     void drawPause();
+    void drawCrash();
     void drawGameOver();
     void drawOptions();
     void drawBoard();

@@ -96,6 +96,7 @@ void Game::startRun(bool resume) {
     vy_ = world_.playerRow() * kMilli;
     camInit_ = false;
     deadTicks_ = 0;
+    crashTicks_ = 0;
     scene_ = Scene::Play;
 }
 
@@ -115,6 +116,7 @@ void Game::playEvents(const Events& e) {
     if(e.stepRoad) audio_.play(Sfx::StepRoad);
     if(e.honk) audio_.play((honkAlt_++ & 1) ? Sfx::Honk : Sfx::Honk2);
     if(e.crash) {
+        crashTicks_ = 0;
         audio_.play(Sfx::Crash);
         audio_.play(Sfx::Siren);
     }
@@ -153,6 +155,7 @@ void Game::tickPlay(const Actions& a) {
         playEvents(e);
     } else {
         e = world_.tick();
+        crashTicks_++;
         if(world_.phase() == Phase::Dead) deadTicks_++;
         if(deadTicks_ > 50) finishRun(false);
     }
@@ -419,6 +422,17 @@ void Game::drawMenu() {
     text("A SELECT", 0, kDark, 14, kScreenH - 20);
 }
 
+// The hit: a quick white flash, then a banner that blinks while the ambulance comes.
+void Game::drawCrash() {
+    if(crashTicks_ < 8) frame_.rect(0, 0, kScreenW, kScreenH, rgb(255, 255, 255, 170 - crashTicks_ * 20));
+    frame_.rect(0, 62, kScreenW, 74, 0xC0102840);
+    frame_.rect(0, 62, kScreenW, 3, rgb(255, 90, 80));
+    frame_.rect(0, 133, kScreenW, 3, rgb(255, 90, 80));
+    const bool on = crashTicks_ < 20 || (crashTicks_ / 8) % 2 == 0;
+    const int jitter = crashTicks_ < 14 ? ((crashTicks_ & 1) ? 3 : -3) : 0;      // a short shake as it lands
+    font_.drawCentered(frame_, "CRASH!", 2, on ? kRed : kWhite, kCenter + jitter, 78);
+}
+
 void Game::drawPause() {
     frame_.rect(0, 0, kScreenW, kScreenH, 0xB0102840);
     textC("PAUSED", 2, kYellow, 70);
@@ -521,6 +535,7 @@ void Game::render() {
             drawWorld();
             text(std::to_string(world_.score()), 2, kWhite, 14, 10);
             if(save_.s.score[0] > 0) text("BEST " + std::to_string(std::max(save_.s.score[0], world_.score())), 0, kDark, 14, 54);
+            if(scene_ == Scene::Play && world_.phase() != Phase::Playing) drawCrash();
             if(scene_ == Scene::Pause) drawPause();
             if(scene_ == Scene::GameOver) drawGameOver();
             break;
