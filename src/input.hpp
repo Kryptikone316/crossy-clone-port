@@ -5,7 +5,7 @@
 
 struct Actions {
     bool up = false, down = false, left = false, right = false;
-    bool ok = false, back = false, start = false;
+    bool ok = false, back = false, start = false, select = false;
 };
 
 class Input {

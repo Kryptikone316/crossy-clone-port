@@ -57,6 +57,7 @@ private:
     std::string entry_;
     int cursor_ = 0;
     unsigned anim_ = 0;
+    bool confirmReset_ = false;       // leaderboard: asking whether to wipe the scores
 
     bool loadArt();
     void startRun(bool resume);

@@ -35,5 +35,6 @@ Actions Input::take(bool repeat) {
     a.ok = fire & plat::PAD_A;
     a.back = fire & plat::PAD_B;
     a.start = fire & plat::PAD_START;
+    a.select = fire & plat::PAD_SELECT;
     return a;
 }

@@ -132,7 +132,7 @@ void Game::tickMenu(const Actions& a) {
         case 0: startRun(true); break;
         case 1: startRun(false); break;
         case 2: optionsReturn_ = Scene::Menu; scene_ = Scene::Options; sel_ = 0; break;
-        case 3: scene_ = Scene::Leaderboard; break;
+        case 3: scene_ = Scene::Leaderboard; confirmReset_ = false; break;
         case 4: scene_ = Scene::Credits; break;
         case 5: quit_ = true; break;
     }
@@ -260,10 +260,25 @@ void Game::tickOptions(const Actions& a) {
 }
 
 void Game::tickBoard(const Actions& a) {
+    if(confirmReset_) {
+        if(a.ok) {
+            for(int i = 0; i < 3; i++) { save_.s.score[i] = 0; save_.s.name[i].clear(); }
+            save_.store();
+            confirmReset_ = false;
+            audio_.play(Sfx::Crash);
+        } else if(a.back || a.start || a.select) {
+            confirmReset_ = false;
+            audio_.play(Sfx::Move);
+        }
+        return;
+    }
+    if(a.select && (save_.s.score[0] > 0)) { confirmReset_ = true; audio_.play(Sfx::Click); return; }
     if(a.ok || a.back || a.start) { audio_.play(Sfx::Click); scene_ = Scene::Menu; sel_ = 0; }
 }
 
-void Game::tickCredits(const Actions& a) { tickBoard(a); }
+void Game::tickCredits(const Actions& a) {
+    if(a.ok || a.back || a.start) { audio_.play(Sfx::Click); scene_ = Scene::Menu; sel_ = 0; }
+}
 
 void Game::tick() {
     anim_++;
@@ -466,7 +481,15 @@ void Game::drawBoard() {
         font_.drawCentered(frame_, set ? (s.name[i].empty() ? std::string("PLAYER") : s.name[i]) : std::string("EMPTY"), 1, set ? t : kBlue, cx, 246);
         if(set) font_.drawCentered(frame_, std::to_string(s.score[i]), 2, t, cx, 280);
     }
-    textC("A BACK", 0, kDark, kScreenH - 20);
+    if(confirmReset_) {
+        frame_.rect(110, 120, 420, 120, rgb(16, 40, 64));
+        frame_.rect(110, 120, 420, 4, rgb(255, 230, 40));
+        frame_.rect(110, 236, 420, 4, rgb(255, 230, 40));
+        textC("RESET ALL SCORES?", 1, kYellow, 140);
+        textC("A YES      B NO", 0, kWhite, 200);
+    } else {
+        textC(s.score[0] > 0 ? "SELECT RESET SCORES      A BACK" : "A BACK", 0, kDark, kScreenH - 20);
+    }
 }
 
 void Game::drawCredits() {

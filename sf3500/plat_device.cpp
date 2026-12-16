@@ -1,5 +1,6 @@
 // SF3500 back end: frames through the display driver (hwdisp), the pad through cubevol's shared word (joykey), sound
 // through the software mixer. See plat/ for those modules.
+#include <errno.h>
 #include <time.h>
 
 #include <cstdio>
@@ -87,7 +88,8 @@ void sleepUntilNs(uint64_t t) {
     struct timespec ts;
     ts.tv_sec = time_t(t / 1000000000ull);
     ts.tv_nsec = long(t % 1000000000ull);
-    clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL);
+    // a signal (the audio or display driver's timers) cuts a sleep short; keep going until the time has really come
+    while(clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) == EINTR) {}
 }
 
 bool quitRequested() {

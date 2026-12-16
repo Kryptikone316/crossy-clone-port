@@ -8,6 +8,7 @@ Controls
   A              select in menus
   B              back
   Start          pause (Save and Quit keeps your run for "Continue")
+  Select         on the Leaderboard: reset all scores (asks first)
   Select + Start leave the game at once (the run is saved)
 
 Options: music volume, sound volume, skin (chicken / duck / cat) and which of the three background tracks loops
